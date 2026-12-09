@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import BlogDetail from "@/components/Blog/BlogDetail";
 import { SWRData } from "@/context/Provider";
-import { absoluteApiUrl, apiGet, KEYS, listOf, SITE_URL, stripHtml } from "@/lib/api";
+import { absoluteApiUrl, apiGet, KEYS, listOf, SITE_URL } from "@/lib/api";
+import { ogImage, pageMetadata, plainText, SITE_NAME } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -20,24 +21,20 @@ export async function generateMetadata({ params }) {
   const res = await getPost(slug);
   if (!res) return {};
   const { post } = res;
-  const description = stripHtml(post.contenido);
-  const image = absoluteApiUrl(post.imagen);
-  return {
+  const meta = pageMetadata({
     title: post.titulo,
-    description,
-    alternates: { canonical: `/blog/${slug}` },
-    authors: post.autor?.name ? [{ name: post.autor.name }] : undefined,
-    openGraph: {
-      type: "article",
-      title: post.titulo,
-      description,
-      url: `/blog/${slug}`,
+    description: plainText(post.contenido),
+    path: `/blog/${slug}`,
+    image: ogImage("blog", slug, post.titulo),
+    type: "article",
+    article: {
       publishedTime: post.publicado_en ?? post.created_at,
       modifiedTime: post.updated_at,
       section: post.categoria?.nombre,
-      images: image ? [{ url: image }] : undefined,
+      authors: post.autor?.name ? [post.autor.name] : undefined,
     },
-  };
+  });
+  return { ...meta, ...(post.autor?.name && { authors: [{ name: post.autor.name }] }) };
 }
 
 export default async function BlogPostPage({ params }) {
@@ -51,8 +48,13 @@ export default async function BlogPostPage({ params }) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.titulo,
-    description: stripHtml(post.contenido),
+    description: plainText(post.contenido),
     image: absoluteApiUrl(post.imagen) || undefined,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      logo: SITE_URL ? { "@type": "ImageObject", url: `${SITE_URL}/512.png` } : undefined,
+    },
     datePublished: post.publicado_en ?? post.created_at,
     dateModified: post.updated_at,
     author: post.autor?.name ? { "@type": "Person", name: post.autor.name } : undefined,

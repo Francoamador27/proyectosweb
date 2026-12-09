@@ -9,6 +9,7 @@ import ScrollToTop from "@/components/scrolltop/ScrollTop";
 import MainWrapper from "@/components/MainWrapper";
 import { getSettings, SITE_URL } from "@/lib/api";
 import { buildSiteContext } from "@/lib/settings";
+import { DEFAULT_DESCRIPTION, pageMetadata, SITE_NAME } from "@/lib/seo";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
@@ -18,15 +19,14 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600", "700"], dis
 const nunito = Nunito_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap", variable: "--font-nunito" });
 
 export async function generateMetadata() {
-  const { company } = buildSiteContext(await getSettings());
-  const name = company.name;
-  const description = `${name}: soluciones de desarrollo web, software a medida y marketing digital. Transformamos tu negocio con tecnología.`;
+  // Base de todas las páginas: cada page.jsx completa su Open Graph con pageMetadata()
+  const base = pageMetadata({ path: "/" });
   return {
-    metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
-    title: { default: `${name} | Soluciones Tecnológicas`, template: `%s | ${name}` },
-    description,
-    applicationName: name,
-    authors: [{ name }],
+    metadataBase: new URL(SITE_URL || "https://proyectoswebsite.com"),
+    title: { default: `${SITE_NAME} | Soluciones Tecnológicas`, template: `%s | ${SITE_NAME}` },
+    description: DEFAULT_DESCRIPTION,
+    applicationName: SITE_NAME,
+    authors: [{ name: SITE_NAME }],
     robots: { index: true, follow: true },
     // Google Search Console
     verification: { google: "DZiGXfIytFBlEfi2j4GVmuvyfneJwq41qh4VdLR-wnk" },
@@ -34,13 +34,8 @@ export async function generateMetadata() {
       icon: [{ url: "/favicon.ico" }, { url: "/favicon.svg", type: "image/svg+xml" }],
       apple: "/apple-touch-icon.png",
     },
-    openGraph: {
-      type: "website",
-      locale: "es_AR",
-      siteName: name,
-      images: company.logo ? [{ url: company.logo }] : undefined,
-    },
-    twitter: { card: "summary_large_image" },
+    openGraph: base.openGraph,
+    twitter: base.twitter,
     other: {
       "geo.region": "AR-X",
       "geo.placename": "Córdoba",
@@ -54,15 +49,18 @@ export const viewport = { width: "device-width", initialScale: 1, themeColor: "#
 
 export default async function RootLayout({ children }) {
   const settings = await getSettings();
-  const { company, contact } = buildSiteContext(settings);
+  const { company, contact, social } = buildSiteContext(settings);
+  const sameAs = [social.instagram, social.facebook].filter((u) => /^https?:\/\//.test(u));
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: company.name,
-    image: company.logo || undefined,
+    image: SITE_URL ? `${SITE_URL}/og/default.jpg` : undefined,
+    logo: SITE_URL ? `${SITE_URL}/512.png` : undefined,
     url: SITE_URL || undefined,
-    "@id": SITE_URL || undefined,
+    "@id": SITE_URL ? `${SITE_URL}/#organizacion` : undefined,
+    sameAs: sameAs.length ? sameAs : undefined,
     telephone: contact.phone || contact.whatsapp || undefined,
     email: contact.email || undefined,
     address: company.address

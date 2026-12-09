@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import PortafolioDetail from "@/components/PortafolioDetail";
 import { SWRData } from "@/context/Provider";
-import { absoluteApiUrl, apiGet, KEYS, listOf, stripHtml } from "@/lib/api";
+import { apiGet, KEYS, listOf } from "@/lib/api";
+import { ogImage, pageMetadata, plainText } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -20,19 +21,14 @@ export async function generateMetadata({ params }) {
   const res = await getProyecto(id);
   if (!res) return {};
   const { proyecto } = res;
-  const description = stripHtml(proyecto.descripcion ?? proyecto.contenido ?? "");
-  const image = absoluteApiUrl(proyecto.imagen);
-  return {
+  return pageMetadata({
     title: `${proyecto.titulo} - Portafolio`,
-    description,
-    alternates: { canonical: `/portafolio/${id}` },
-    openGraph: {
-      title: proyecto.titulo,
-      description,
-      url: `/portafolio/${id}`,
-      images: image ? [{ url: image }] : undefined,
-    },
-  };
+    description:
+      plainText(proyecto.descripcion || proyecto.contenido || "") ||
+      `${proyecto.titulo}: proyecto realizado por Grupo Bits.`,
+    path: `/portafolio/${id}`,
+    image: ogImage("portafolio", id, proyecto.titulo),
+  });
 }
 
 export default async function ProyectoPage({ params }) {

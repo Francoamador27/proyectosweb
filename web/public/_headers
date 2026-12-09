@@ -6,6 +6,10 @@
 /img/*
   Cache-Control: public, max-age=2592000
 
+# Imágenes para compartir (WhatsApp, Facebook...): se regeneran en cada build
+/og/*
+  Cache-Control: public, max-age=86400
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

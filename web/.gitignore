@@ -2,3 +2,8 @@ node_modules
 .next
 out
 .env*.local
+
+# Imágenes Open Graph generadas en cada build (default.jpg sí se versiona)
+/public/og/servicios
+/public/og/blog
+/public/og/portafolio
