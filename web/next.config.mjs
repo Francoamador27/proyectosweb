@@ -1,5 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
@@ -17,4 +18,14 @@ const nextConfig = {
   experimental: { inlineCss: true },
 };
 
-export default nextConfig;
+// Imágenes Open Graph (JPG) de servicios, posts y portafolio: se generan al
+// empezar `next build` porque Cloudflare corre `npx next build` directo y no
+// ejecuta el "prebuild" de npm. La variable evita repetirlo en los workers.
+export default async function config(phase) {
+  if (phase === PHASE_PRODUCTION_BUILD && !process.env.__OG_IMAGES_DONE) {
+    process.env.__OG_IMAGES_DONE = "1";
+    const { buildOgImages } = await import("./scripts/build-og-images.mjs");
+    await buildOgImages();
+  }
+  return nextConfig;
+}

@@ -9,7 +9,7 @@
     "start": "npx serve@14 out",
     "lint": "next lint",
     "postbuild": "node scripts/flatten-rsc.mjs out",
-    "prebuild": "node scripts/clear-fetch-cache.mjs && node scripts/build-og-images.mjs",
+    "prebuild": "node scripts/clear-fetch-cache.mjs",
     "og:default": "node scripts/make-default-og.mjs"
   },
   "dependencies": {

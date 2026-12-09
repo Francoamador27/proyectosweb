@@ -9,16 +9,28 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, 
  * endpoint caído no rompa el build completo.
  */
 export async function apiGet(path, fallback = null) {
-  try {
-    const res = await fetch(`${API_BASE}${path}`, {
-      headers: { Accept: "application/json" },
-      cache: "force-cache",
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn(`[api] ${path} falló: ${err.message}. Se usa fallback.`);
-    return fallback;
+  // Reintentos: el hosting de la API a veces rechaza (403/429/5xx) al servidor
+  // de build de Cloudflare; un fallo puntual no debe tirar el deploy.
+  const TRIES = 4;
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(`${API_BASE}${path}`, {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; proyectoswebsite-build)",
+        },
+        cache: "force-cache",
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (err) {
+      if (i < TRIES) {
+        await new Promise((r) => setTimeout(r, 1000 * 2 ** i));
+        continue;
+      }
+      console.warn(`[api] ${path} falló tras ${TRIES} intentos: ${err.message}. Se usa fallback.`);
+      return fallback;
+    }
   }
 }
 
