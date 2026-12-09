@@ -12,6 +12,8 @@ import { buildSiteContext } from "@/lib/settings";
 import { DEFAULT_DESCRIPTION, pageMetadata, SITE_NAME } from "@/lib/seo";
 
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+// Google Analytics 4 (gtag.js)
+const GA_ID = "G-WBB6X897WH";
 
 // Fuentes autoalojadas por Next (se descargan en el build, sin bloquear el render
 // ni conectar con Google Fonts). Se exponen como variables CSS para globals.css.
@@ -96,6 +98,10 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body className="bg-cream">
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+        </Script>
         {GTM_ID && (
           <Script id="gtm" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
