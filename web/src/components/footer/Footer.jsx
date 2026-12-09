@@ -1,14 +1,6 @@
 "use client";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
-import dynamic from "next/dynamic";
-
-// Botón flotante en un chunk aparte: incluye una imagen de fondo de ~86 KB
-// embebida que no tiene que bloquear la carga inicial.
-const FloatingWhatsApp = dynamic(
-  () => import("react-floating-whatsapp").then((m) => m.FloatingWhatsApp),
-  { ssr: false }
-);
 import useCont from "../../hooks/useCont";
 import { Link } from "@/lib/router";
 import WhatsappHref from "../../utils/WhatsappUrl";
@@ -33,6 +25,7 @@ export default function Footer() {
   const { company, contact, social } = useCont();
   const year = new Date().getFullYear();
   const whatsapp = WhatsappHref({ message: "Hola! Quiero que mi negocio aparezca en Google." });
+  const whatsappFlotante = WhatsappHref({ message: "Hola! Quiero hacer una consulta." });
 
   return (
     <footer className="mt-auto">
@@ -143,19 +136,18 @@ export default function Footer() {
         </div>
       </div>
 
-      <FloatingWhatsApp
-        phoneNumber={contact.whatsapp || ""}
-        accountName={company.name || "Grupo Bits"}
-        avatar={logo}
-        statusMessage="Respondemos en el día"
-        chatMessage="¡Hola! 👋 ¿En qué podemos ayudarte?"
-        placeholder="Escribí tu mensaje..."
-        allowEsc
-        allowClickAway
-        notification
-        notificationSound
-        darkMode={false}
-      />
+      {/* Botón flotante: abre WhatsApp directo, sin ventana de chat intermedia */}
+      {contact.whatsapp && (
+        <a
+          href={whatsappFlotante}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Escribinos por WhatsApp"
+          className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+        >
+          <FaWhatsapp size={30} />
+        </a>
+      )}
     </footer>
   );
 }
