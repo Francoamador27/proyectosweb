@@ -3,6 +3,7 @@ import FeatureSection from "../components/FeatureSection";
 import NegocioLocalGoogle from "../components/NegocioLocalGoogle";
 import ComoTrabajamos from "../components/Items";
 import ServiciosFront from "../components/ServiciosFront";
+import Productos from "../components/Productos";
 import PortafolioCarrusel from "../components/PortafolioCarrusel";
 import DestinosCarrusel from "../components/DestinosCarrusel";
 import Contacto from "../components/Contacto";
@@ -18,6 +19,7 @@ export default function Inicio() {
       <NegocioLocalGoogle />
       <ComoTrabajamos />
       <ServiciosFront />
+      <Productos />
       <PortafolioCarrusel />
       <DestinosCarrusel />
       <Contacto />

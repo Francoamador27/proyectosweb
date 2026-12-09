@@ -21,6 +21,33 @@ const MAS = [
   { label: "Trabajá con nosotros", to: "/trabaja-con-nosotros" },
 ];
 
+// Productos propios: sitios externos, se abren en otra pestaña
+const PRODUCTOS = [
+  { label: "Dental Core Software", to: "https://dentalcoresoftware.com.ar", externo: true },
+  { label: "Turnera", to: "https://turnera.proyectoswebsite.com", externo: true },
+];
+
+function FooterLinks({ titulo, links }) {
+  return (
+    <nav aria-label={titulo}>
+      <p className="mb-4 font-display text-sm font-bold text-ink">{titulo}</p>
+      <ul className="space-y-2.5 text-sm">
+        {links.map((l) => (
+          <li key={l.to}>
+            {l.externo ? (
+              <a href={l.to} target="_blank" rel="noopener" className="transition-colors hover:text-brand">
+                {l.label}
+              </a>
+            ) : (
+              <Link to={l.to} className="transition-colors hover:text-brand">{l.label}</Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export default function Footer() {
   const { company, contact, social } = useCont();
   const year = new Date().getFullYear();
@@ -84,18 +111,11 @@ export default function Footer() {
             )}
           </div>
 
-          {[["Explorar", EXPLORAR], ["Más", MAS]].map(([titulo, links]) => (
-            <nav key={titulo} aria-label={titulo}>
-              <p className="mb-4 font-display text-sm font-bold text-ink">{titulo}</p>
-              <ul className="space-y-2.5 text-sm">
-                {links.map((l) => (
-                  <li key={l.to}>
-                    <Link to={l.to} className="transition-colors hover:text-brand">{l.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          <FooterLinks titulo="Explorar" links={EXPLORAR} />
+          <div className="space-y-8">
+            <FooterLinks titulo="Más" links={MAS} />
+            <FooterLinks titulo="Productos" links={PRODUCTOS} />
+          </div>
 
           <div>
             <p className="mb-4 font-display text-sm font-bold text-ink">Contacto</p>
