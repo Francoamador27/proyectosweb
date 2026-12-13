@@ -1,0 +1,16 @@
+[
+  {
+    "nombre": "Panadería Don Juan",
+    "numero": "5491100000000",
+    "rubro": "panadería de barrio",
+    "notas": "Vende por Instagram, no tiene página web. Nos dejó el número en el formulario de la web.",
+    "aceptoContacto": true
+  },
+  {
+    "nombre": "Estudio Contable Pérez",
+    "numero": "5491100000001",
+    "rubro": "estudio contable",
+    "notas": "Lo conocimos en un evento, pidió que le mandemos info.",
+    "aceptoContacto": true
+  }
+]

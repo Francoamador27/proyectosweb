@@ -19,9 +19,9 @@ const PRODUCTOS = [
     color: "sky",
   },
   {
-    nombre: "Turnera",
-    url: "https://turnera.proyectoswebsite.com",
-    dominio: "turnera.proyectoswebsite.com",
+    nombre: "BiTurnos",
+    url: "https://biturnos.proyectoswebsite.com",
+    dominio: "biturnos.proyectoswebsite.com",
     icon: CalendarClock,
     para: "Para cualquier negocio o emprendimiento que trabaje con turnos",
     texto:

@@ -24,7 +24,7 @@ const MAS = [
 // Productos propios: sitios externos, se abren en otra pestaña
 const PRODUCTOS = [
   { label: "Dental Core Software", to: "https://dentalcoresoftware.com.ar", externo: true },
-  { label: "Turnera", to: "https://turnera.proyectoswebsite.com", externo: true },
+  { label: "BiTurnos", to: "https://biturnos.proyectoswebsite.com", externo: true },
 ];
 
 function FooterLinks({ titulo, links }) {

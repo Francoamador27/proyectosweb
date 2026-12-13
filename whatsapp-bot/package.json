@@ -1,0 +1,23 @@
+{
+  "name": "whatsapp-bot",
+  "version": "0.1.0",
+  "description": "Bot de WhatsApp con Baileys",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "broadcast": "node --env-file-if-exists=.env src/scripts/broadcast.js",
+    "propuestas": "node --env-file-if-exists=.env src/scripts/propuestas.js",
+    "mock-api": "node --env-file-if-exists=.env tools/mock-api.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "baileys": "^7.2.1",
+    "pino": "^10.4.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

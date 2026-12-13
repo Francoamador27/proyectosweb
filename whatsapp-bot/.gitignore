@@ -1,0 +1,13 @@
+node_modules
+.env
+# Sesión de WhatsApp: NUNCA subir esto, da acceso a la cuenta
+auth/
+*.log
+data/contacts.json
+# Datos personales de clientes
+data/leads.json
+data/propuestas.json
+data/recordatorios.json
+data/consultas.json
+data/esperando.json
+data/etiquetas.json
