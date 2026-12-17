@@ -5,9 +5,10 @@
   "type": "module",
   "main": "src/index.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
+    "build": "echo Nada que compilar: el bot corre directo con Node",
     "start": "node --env-file-if-exists=.env src/index.js",
     "dev": "node --watch --env-file-if-exists=.env src/index.js",
     "broadcast": "node --env-file-if-exists=.env src/scripts/broadcast.js",

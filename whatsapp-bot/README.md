@@ -54,11 +54,11 @@ src/
 
 ## Modo humano (el bot no te pisa)
 El bot se calla en un chat cuando:
-- **Escribís vos** desde el celular en ese chat → pausa de `PAUSA_HUMANO_HORAS` (6 por defecto).
+- **Escribís vos** desde el celular en ese chat → no responde más ahí. Con `PAUSA_HUMANO_HORAS=0` (por defecto) es para siempre; con un número, vuelve a responder pasadas esas horas.
 - El cliente elige **"Hablar con una persona"** en el menú.
 - El cliente **recibió una propuesta** (`data/propuestas.json` con estado `enviada`) → nunca le responde el bot.
 
-Las pausas están en memoria: si reiniciás el bot, se pierden (las de propuestas no, salen del archivo).
+Las pausas se guardan en `data/pausas.json`, así que sobreviven a los reinicios. Para que el bot vuelva a atender un chat: `!reset <numero>`.
 Código: `src/handlers/pausas.js`.
 
 ## Panel de admin y modo prueba

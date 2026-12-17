@@ -1,28 +1,49 @@
 // ============================================================
 //  MODO HUMANO: si VOS escribís en un chat desde el celular,
-//  el bot se calla en ese chat por un rato para no pisarte.
+//  el bot se calla en ese chat para no pisarte.
+//
+//  PAUSA_HUMANO_HORAS=0 (por defecto) → se calla PARA SIEMPRE en ese
+//  chat, hasta que lo reactives con !reset <numero>.
+//  Con un número de horas, vuelve a responder pasado ese tiempo.
+//
+//  Se guarda en data/pausas.json para no perderlo si se reinicia el bot.
 // ============================================================
 import { config } from '../config.js';
 import { esChatPrivado, esNuevo } from '../whatsapp/filtros.js';
 import { fueEnviadoPorBot } from '../whatsapp/envios.js';
 import { jidToNumber } from '../utils/message.js';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { marcarAtendido } from './esperando.js';
 
 const PROPUESTAS = new URL('../../data/propuestas.json', import.meta.url);
+const ARCHIVO = new URL('../../data/pausas.json', import.meta.url);
 
-// jid -> { hasta (timestamp en ms), numeros (todos los números de ese chat) }
-const pausados = new Map();
+// jid -> { hasta (timestamp en ms, o null = para siempre), numeros (todos los números de ese chat) }
+const pausados = new Map(Object.entries(leerPausas()));
+
+function leerPausas() {
+  try {
+    return JSON.parse(readFileSync(ARCHIVO, 'utf8'));
+  } catch {
+    return {}; // todavía no hay pausas guardadas
+  }
+}
+
+const guardar = () => writeFileSync(ARCHIVO, JSON.stringify(Object.fromEntries(pausados), null, 2));
+
+/** Texto para los logs: "para siempre" o "por 6 hs". */
+export const duracionPausa = (horas = config.pausaHumanoHoras) => (horas > 0 ? `por ${horas} hs` : 'para siempre');
 
 // Un mismo chat puede venir como número (@s.whatsapp.net) o id anónimo (@lid):
 // pausamos y consultamos por los dos para no fallar.
 const jidsDe = (msg) => [msg.key.remoteJid, msg.key.remoteJidAlt].filter(Boolean);
 
-/** Pausa el bot en el chat de este mensaje. */
+/** Pausa el bot en el chat de este mensaje. Con 0 horas, para siempre. */
 export function pausarChat(msg, horas = config.pausaHumanoHoras) {
-  const hasta = Date.now() + horas * 3_600_000;
+  const hasta = horas > 0 ? Date.now() + horas * 3_600_000 : null;
   const numeros = jidsDe(msg).map(jidToNumber);
   for (const jid of jidsDe(msg)) pausados.set(jid, { hasta, numeros });
+  guardar();
 }
 
 /** Saca la pausa de un chat (lo usa !reset). */
@@ -30,6 +51,7 @@ export function despausar(numeros) {
   for (const [jid, pausa] of pausados) {
     if (pausa.numeros.some((n) => numeros.includes(n))) pausados.delete(jid);
   }
+  guardar();
 }
 
 /** true si el bot no debe responder en el chat de este mensaje. */
@@ -39,10 +61,11 @@ export function estaPausado(msg) {
 
 function pausadoManual(msg) {
   return jidsDe(msg).some((jid) => {
-    const hasta = pausados.get(jid)?.hasta;
-    if (!hasta) return false;
-    if (Date.now() > hasta) {
+    const pausa = pausados.get(jid);
+    if (!pausa) return false;
+    if (pausa.hasta !== null && Date.now() > pausa.hasta) {
       pausados.delete(jid);
+      guardar();
       return false;
     }
     return true;
@@ -55,7 +78,7 @@ export async function registrarMensajePropio(msg, sock) {
   if (fueEnviadoPorBot(msg.key.id)) return; // lo mandó el bot, no vos
 
   pausarChat(msg);
-  console.log(`🙋 Escribiste vos en ${msg.key.remoteJid}: bot pausado ahí por ${config.pausaHumanoHoras} hs`);
+  console.log(`🙋 Escribiste vos en ${msg.key.remoteJid}: bot pausado ahí ${duracionPausa()}`);
   await marcarAtendido(msg, sock); // si estaba "esperando persona", ya no
 }
 

@@ -7,7 +7,7 @@ export const config = {
   // true = muestra en consola los mensajes ignorados y por qué
   debug: process.env.DEBUG === 'true',
   // Horas que el bot se calla en un chat después de que escribís vos
-  pausaHumanoHoras: Number(process.env.PAUSA_HUMANO_HORAS || 6),
+  pausaHumanoHoras: Number(process.env.PAUSA_HUMANO_HORAS || 0), // 0 = para siempre
 
   // --- Recordatorios de turnos (ver docs/API-TURNOS.md) ---
   // --- Esperar a que el cliente termine de escribir (ver handlers/agrupador.js) ---
