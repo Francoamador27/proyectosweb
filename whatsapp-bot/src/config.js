@@ -49,7 +49,13 @@ export const config = {
   recordatorioHasta: process.env.RECORDATORIO_HASTA || '20:00',
 };
 
-mkdirSync(config.dataDir, { recursive: true });
+try {
+  mkdirSync(config.dataDir, { recursive: true });
+} catch (err) {
+  // Si la carpeta elegida no se puede crear, usamos data/ del proyecto (se pierde con cada deploy)
+  console.error(`⚠️ No se pudo usar DATA_DIR="${config.dataDir}" (${err.code}). Uso data/ del proyecto.`);
+  config.dataDir = fileURLToPath(new URL('../data', import.meta.url));
+}
 
 /** Ruta de un archivo de datos: archivoDatos('pausas.json'). */
 export const archivoDatos = (nombre) => join(config.dataDir, nombre);

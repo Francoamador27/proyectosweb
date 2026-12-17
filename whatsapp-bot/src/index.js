@@ -8,10 +8,12 @@ import { iniciarWeb } from './web.js';
 console.log('🚀 Iniciando bot de WhatsApp...');
 iniciarWeb(); // página con el estado y el QR (y para que el hosting vea la app viva)
 
-await connectToWhatsApp({
+// Sin "await" suelto: algunos hostings (Hostinger/LiteSpeed) cargan este archivo con require()
+// y ahí un await fuera de una función hace fallar el arranque.
+connectToWhatsApp({
   onMessage: handleMessage,
   onReady: () => {
     iniciarRecordatorios();
     iniciarAvisosDeEspera(getSocket);
   },
-});
+}).catch((err) => console.error('❌ No se pudo conectar a WhatsApp:', err));
