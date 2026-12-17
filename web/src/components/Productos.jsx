@@ -4,7 +4,7 @@ import { ArrowUpRight, Stethoscope, CalendarClock, Check } from "lucide-react";
 
 const PRODUCTOS = [
   {
-    nombre: "Dental Core Software",
+    nombre: "Dentalcor",
     url: "https://dentalcoresoftware.com.ar",
     dominio: "dentalcoresoftware.com.ar",
     icon: Stethoscope,

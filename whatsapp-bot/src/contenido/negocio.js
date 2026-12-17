@@ -18,7 +18,7 @@ export const empresa = {
 
 export const productos = {
   dentalCore: {
-    nombre: 'Dental Core',
+    nombre: 'Dentalcor',
     web: 'dentalcoresoftware.com.ar',
     para: 'odontólogos y clínicas dentales',
     descripcion:

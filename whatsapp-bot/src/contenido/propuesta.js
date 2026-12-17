@@ -19,7 +19,7 @@ export const estilo = `
 - Español rioplatense, tono cercano y profesional. Tuteo ("vos").
 - Formato WhatsApp: corto (máximo 120 palabras), párrafos de 1-2 líneas, *negrita* solo si suma, 1 o 2 emojis como mucho.
 - Personalizá usando los datos del cliente: elegí UNO o DOS servicios/productos que tengan sentido para su rubro
-  (ej: odontólogo → Dental Core; peluquería o consultorio → BiTurnos; negocio sin web → página web o Perfil de Google).
+  (ej: odontólogo → Dentalcor; peluquería o consultorio → BiTurnos; negocio sin web → página web o Perfil de Google).
 - Ofrecé solo lo que está en la lista. No inventes precios, plazos, clientes ni resultados.
 - Terminá con una pregunta simple para que responda (ej: "¿Te paso más info?").
 - Última línea, siempre: "Si no te interesa, respondé BAJA y no te escribimos más."

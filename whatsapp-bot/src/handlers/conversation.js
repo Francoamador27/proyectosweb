@@ -155,7 +155,7 @@ async function irA(ctx, conv, nombrePaso) {
 
 async function mostrarPaso(ctx, conv, prefijo = '') {
   const paso = flujo[conv.paso];
-  if (paso.anotar) Object.assign(conv.datos, paso.anotar); // ej: { interes: 'Dental Core' }
+  if (paso.anotar) Object.assign(conv.datos, paso.anotar); // ej: { interes: 'Dentalcor' }
   await ctx.responder(prefijo + rellenar(paso.texto, conv.datos));
 
   if (paso.fin) {

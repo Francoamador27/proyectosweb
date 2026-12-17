@@ -60,7 +60,7 @@ const opcionesMenu = [
 
 const listaMenu =
   '1. Una página web o tienda online\n' +
-  '2. Dental Core, el sistema para odontólogos\n' +
+  '2. Dentalcor, el sistema para odontólogos\n' +
   '3. BiTurnos, para que tus clientes saquen turno solos\n' +
   '4. Aparecer en Google o hacer publicidad\n' +
   '5. Un bot de WhatsApp como este\n' +
