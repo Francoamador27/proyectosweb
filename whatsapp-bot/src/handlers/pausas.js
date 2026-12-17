@@ -8,15 +8,15 @@
 //
 //  Se guarda en data/pausas.json para no perderlo si se reinicia el bot.
 // ============================================================
-import { config } from '../config.js';
+import { config, archivoDatos } from '../config.js';
 import { esChatPrivado, esNuevo } from '../whatsapp/filtros.js';
 import { fueEnviadoPorBot } from '../whatsapp/envios.js';
 import { jidToNumber } from '../utils/message.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { marcarAtendido } from './esperando.js';
 
-const PROPUESTAS = new URL('../../data/propuestas.json', import.meta.url);
-const ARCHIVO = new URL('../../data/pausas.json', import.meta.url);
+const PROPUESTAS = archivoDatos('propuestas.json');
+const ARCHIVO = archivoDatos('pausas.json');
 
 // jid -> { hasta (timestamp en ms, o null = para siempre), numeros (todos los números de ese chat) }
 const pausados = new Map(Object.entries(leerPausas()));

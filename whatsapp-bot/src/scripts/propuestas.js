@@ -13,11 +13,12 @@
 //     ⚠️ Pará el bot (npm run dev) antes: no pueden estar los dos
 //     conectados con la misma sesión al mismo tiempo.
 // ============================================================
+import { archivoDatos } from '../config.js';
 import { readFile, writeFile } from 'node:fs/promises';
 import { generarPropuesta } from '../ia/claude.js';
 
-const LEADS = new URL('../../data/leads.json', import.meta.url);
-const PROPUESTAS = new URL('../../data/propuestas.json', import.meta.url);
+const LEADS = archivoDatos('leads.json');
+const PROPUESTAS = archivoDatos('propuestas.json');
 
 const MAX_ENVIOS = Number(process.env.MAX_ENVIOS_POR_TANDA || 10);
 const PAUSA_MIN_SEG = 45;

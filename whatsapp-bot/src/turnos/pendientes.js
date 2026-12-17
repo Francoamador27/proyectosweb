@@ -3,11 +3,12 @@
 //  Se guardan en data/recordatorios.json para que sobrevivan a un
 //  reinicio del bot (el paciente puede responder horas después).
 // ============================================================
+import { archivoDatos } from '../config.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { jidToNumber } from '../utils/message.js';
 import { fechaISO } from '../utils/fechas.js';
 
-const ARCHIVO = new URL('../../data/recordatorios.json', import.meta.url);
+const ARCHIVO = archivoDatos('recordatorios.json');
 
 // { pendientes: { "549...": { turno, paso, opciones, intentos } }, enviados: ["id turno", ...] }
 const estado = cargar();

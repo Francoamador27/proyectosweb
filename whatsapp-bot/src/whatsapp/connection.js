@@ -10,6 +10,8 @@ import {
 } from 'baileys';
 import pino from 'pino';
 import qrcode from 'qrcode-terminal';
+import { rmSync } from 'node:fs';
+import { cambiarEstado } from './estado.js';
 import { config } from '../config.js';
 import { motivoParaIgnorar } from './filtros.js';
 import { protegerEnvios } from './envios.js';
@@ -68,12 +70,14 @@ export async function connectToWhatsApp({ onMessage, onReady } = {}) {
     const { connection, lastDisconnect, qr } = update;
 
     if (qr) {
-      console.log('📱 Escaneá este QR con WhatsApp (Dispositivos vinculados):');
+      cambiarEstado('esperando-qr', { qr });
+      console.log('📱 Escaneá este QR con WhatsApp (Dispositivos vinculados), acá o en la página del bot:');
       qrcode.generate(qr, { small: true });
     }
 
     if (connection === 'open') {
       registrarYo(sock.user);
+      cambiarEstado('conectado', { numero: sock.user?.id?.split(':')[0] ?? null });
       console.log('✅ Conectado a WhatsApp como', sock.user?.id);
       onReady?.(sock);
     }
@@ -83,10 +87,15 @@ export async function connectToWhatsApp({ onMessage, onReady } = {}) {
       const loggedOut = statusCode === DisconnectReason.loggedOut;
 
       if (loggedOut) {
-        console.log(`❌ Sesión cerrada desde el teléfono. Borrá la carpeta "${config.authDir}" y volvé a escanear.`);
-        process.exit(1);
+        // La sesión ya no sirve: la borramos y pedimos un QR nuevo (se ve en la página del bot)
+        console.log('❌ Sesión cerrada desde el teléfono. Borro la sesión vieja y genero un QR nuevo...');
+        rmSync(config.authDir, { recursive: true, force: true });
+        cambiarEstado('reconectando');
+        connectToWhatsApp({ onMessage, onReady });
+        return;
       }
 
+      cambiarEstado('reconectando');
       console.log(`🔄 Conexión cerrada (código ${statusCode}). Reconectando...`);
       connectToWhatsApp({ onMessage, onReady });
     }

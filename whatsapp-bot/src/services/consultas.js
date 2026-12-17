@@ -3,12 +3,12 @@
 //  se guardan en data/consultas.json y se le avisa al admin.
 // ============================================================
 import { readFile, writeFile } from 'node:fs/promises';
-import { config } from '../config.js';
+import { config, archivoDatos } from '../config.js';
 import { jidToNumber } from '../utils/message.js';
 import { sendText } from './sender.js';
 import { numeroAvisos } from '../whatsapp/yo.js';
 
-const ARCHIVO = new URL('../../data/consultas.json', import.meta.url);
+const ARCHIVO = archivoDatos('consultas.json');
 
 export async function guardarConsulta(datos, ctx) {
   const numero = jidToNumber(ctx.msg.key.remoteJidAlt || ctx.msg.key.remoteJid);

@@ -112,6 +112,18 @@ Si no entiende dos veces o la API falla, lo deriva a una persona (modo humano).
 - WhatsApp puede banear números que mandan mensajes masivos a gente que no los tiene agendados. Usá un número de prueba y pausas largas.
 - En Baileys 7 algunos chats llegan con JID `@lid` (id anónimo) en vez de `@s.whatsapp.net`; si necesitás el número real mirá `msg.key.remoteJidAlt`.
 
+## Deploy en Hostinger (Node.js web app, sin terminal)
+1. App Node.js conectada al repo, carpeta `whatsapp-bot`, preset **Express**, Node 22.
+2. Variables de entorno: las del `.env`, más:
+   - `WEB_CLAVE`: una clave larga. **Sin ella la página no muestra el QR.**
+   - `AUTH_DIR` y `DATA_DIR`: rutas fuera de la app (ej: `/home/TU_USUARIO/bot-datos/auth` y `.../data`),
+     porque cada deploy borra la carpeta de la app y perderías la sesión y las pausas.
+3. Redeploy y entrá a la dirección del sitio: usuario cualquiera, contraseña = `WEB_CLAVE`.
+   Ahí ves el estado y el QR para escanear (se actualiza sola cada 5 s).
+4. `/salud` responde "ok" sin clave, para chequeos del hosting.
+
+Ojo: Hostinger no garantiza procesos siempre prendidos en estos planes; si se corta seguido, la opción estable es un VPS.
+
 ## Deploy en otro servidor
 Copiá el proyecto (sin `node_modules`), `npm install --omit=dev`, creá el `.env` y corré `npm start`, idealmente con [pm2](https://pm2.keymetrics.io/) para que quede siempre levantado: `pm2 start src/index.js --name whatsapp-bot`.
 Vas a tener que escanear el QR de nuevo en el servidor (o copiar la carpeta `auth/`).

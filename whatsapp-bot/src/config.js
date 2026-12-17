@@ -1,6 +1,21 @@
 // Configuración centralizada. Lee variables de entorno (.env) con valores por defecto.
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 export const config = {
+  // Carpeta de la sesión de WhatsApp. En Hostinger conviene una ruta FUERA de la app
+  // (cada deploy borra la carpeta de la app y habría que escanear el QR de nuevo).
   authDir: process.env.AUTH_DIR || 'auth',
+  // Carpeta de los datos (pausas, clientes esperando, consultas...). Mismo motivo.
+  dataDir: process.env.DATA_DIR || fileURLToPath(new URL('../data', import.meta.url)),
+
+  // --- Página web del bot (ver src/web.js) ---
+  // Hostinger y otros hostings pasan el puerto en PORT
+  webPuerto: Number(process.env.PORT || process.env.WEB_PUERTO || 3000),
+  // Clave para ver la página (el QR da acceso a tu WhatsApp). Sin clave no muestra nada.
+  webClave: process.env.WEB_CLAVE || '',
+
   prefix: process.env.COMMAND_PREFIX || '!',
   logLevel: process.env.LOG_LEVEL || 'silent',
   adminNumber: process.env.ADMIN_NUMBER || '',
@@ -33,3 +48,8 @@ export const config = {
   recordatorioDesde: process.env.RECORDATORIO_DESDE || '10:00',
   recordatorioHasta: process.env.RECORDATORIO_HASTA || '20:00',
 };
+
+mkdirSync(config.dataDir, { recursive: true });
+
+/** Ruta de un archivo de datos: archivoDatos('pausas.json'). */
+export const archivoDatos = (nombre) => join(config.dataDir, nombre);

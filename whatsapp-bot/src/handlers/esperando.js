@@ -12,14 +12,14 @@
 //  Se guarda en data/esperando.json para no perderlo si reiniciás el bot.
 // ============================================================
 import { readFileSync, writeFileSync } from 'node:fs';
-import { config } from '../config.js';
+import { config, archivoDatos } from '../config.js';
 import { normalize, jidToNumber } from '../utils/message.js';
 import { horaActual } from '../utils/fechas.js';
 import { sendText } from '../services/sender.js';
 import { numeroAvisos } from '../whatsapp/yo.js';
 
-const ARCHIVO = new URL('../../data/esperando.json', import.meta.url);
-const ARCHIVO_ETIQUETAS = new URL('../../data/etiquetas.json', import.meta.url);
+const ARCHIVO = archivoDatos('esperando.json');
+const ARCHIVO_ETIQUETAS = archivoDatos('etiquetas.json');
 
 const leer = (url, porDefecto) => {
   try {
