@@ -7,6 +7,7 @@ import Header from "@/components/header/Header";
 import Footer from "@/components/footer/Footer";
 import ScrollToTop from "@/components/scrolltop/ScrollTop";
 import MainWrapper from "@/components/MainWrapper";
+import Bitito from "@/components/bitito/Bitito";
 import { getSettings, SITE_URL } from "@/lib/api";
 import { buildSiteContext } from "@/lib/settings";
 import { DEFAULT_DESCRIPTION, pageMetadata, SITE_NAME } from "@/lib/seo";
@@ -114,6 +115,7 @@ export default async function RootLayout({ children }) {
           <Header />
           <MainWrapper>{children}</MainWrapper>
           <Footer />
+          <Bitito />
         </Provider>
       </body>
     </html>

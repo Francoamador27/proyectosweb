@@ -1,0 +1,179 @@
+/*
+ * Bitito, la mascota de Grupo Bits.
+ *
+ * Estados (clase en .bt-root):
+ *   .bt-espera  antes de montar en el cliente (oculto, evita parpadeos del SSR)
+ *   .bt-intro   animación de entrada: cae, rebota, saluda, cierra los ojos y queda como logo
+ *   (ninguno)   reposo: el logo "</>"
+ *   .bt-hola    mouse encima o foco: vuelve a ser cara y saluda
+ *   .bt-blink   parpadeo corto, se agrega unos ms cada tanto
+ *
+ * Los estilos base son el estado final (logo). Así, si las animaciones se
+ * desactivan (prefers-reduced-motion), se ve el logo quieto.
+ */
+
+.bt-svg * { transform-box: view-box; }
+
+/* ---------- Estado base = logo ---------- */
+.bt-drop { transform-origin: 100px 184px; }
+.bt-tilt { transform-origin: 100px 184px; transition: transform .35s ease-in-out; }
+.bt-eye {
+  transform-box: fill-box !important; transform-origin: center;
+  opacity: 0; transform: scale(1, 0);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.bt-mouth {
+  transform-box: fill-box !important; transform-origin: center;
+  opacity: 0; transform: scale(.4);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.bt-blush { opacity: 0; transition: opacity .3s ease; }
+.bt-arm {
+  transform-origin: 158px 150px;
+  opacity: 0; transform: rotate(60deg) scale(.2);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.bt-chevl, .bt-chevr {
+  stroke: #3297A0; opacity: 1; transform: none;
+  transition: opacity .25s ease, transform .3s ease, stroke .3s ease;
+}
+.bt-chevl { transform-origin: 67px 128px; }
+.bt-chevr { transform-origin: 133px 128px; }
+.bt-hi { opacity: .45; transition: opacity .25s ease; }
+.bt-slash { stroke-dasharray: 52; stroke-dashoffset: 0; transition: stroke-dashoffset .3s ease; }
+
+/* ---------- Hola (hover / foco) ---------- */
+.bt-hola .bt-tilt { transform: rotate(-5deg); }
+.bt-hola .bt-eye { opacity: 1; transform: scale(1); }
+.bt-hola .bt-mouth { opacity: 1; transform: scale(1.2, 1.3); }
+.bt-hola .bt-blush { opacity: .55; }
+.bt-hola .bt-arm { opacity: 1; transform: none; animation: bt-wave 1.5s ease-in-out both; }
+.bt-hola .bt-chevl { opacity: 0; transform: rotate(90deg) scale(.6); stroke: #1D2448; }
+.bt-hola .bt-chevr { opacity: 0; transform: rotate(-90deg) scale(.6); stroke: #1D2448; }
+.bt-hola .bt-hi { opacity: 0; }
+.bt-hola .bt-slash { stroke-dashoffset: 52; }
+
+@keyframes bt-wave {
+  0%   { transform: rotate(60deg) scale(.2); }
+  15%  { transform: rotate(0) scale(1); }
+  30%  { transform: rotate(-28deg); }
+  45%  { transform: rotate(14deg); }
+  60%  { transform: rotate(-28deg); }
+  75%  { transform: rotate(14deg); }
+  90%  { transform: rotate(-10deg); }
+  100% { transform: rotate(0); }
+}
+
+/* ---------- Parpadeo ---------- */
+.bt-blink:not(.bt-hola):not(.bt-intro) .bt-chevl,
+.bt-blink:not(.bt-hola):not(.bt-intro) .bt-chevr { animation: bt-blink .2s ease-in-out; }
+.bt-blink.bt-hola .bt-eye { animation: bt-blink .2s ease-in-out; }
+@keyframes bt-blink {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(1, .08); }
+}
+
+/* ---------- Entrada (5 s, una sola vez) ---------- */
+.bt-intro .bt-drop   { animation: bt-i-drop   5s linear .5s both; }
+.bt-intro .bt-tilt   { animation: bt-i-tilt   5s ease-in-out .5s both; }
+.bt-intro .bt-eye    { animation: bt-i-eye    5s ease-in-out .5s both; }
+.bt-intro .bt-blush  { animation: bt-i-blush  5s ease-in-out .5s both; }
+.bt-intro .bt-mouth  { animation: bt-i-mouth  5s ease-in-out .5s both; }
+.bt-intro .bt-arm    { animation: bt-i-arm    5s ease-in-out .5s both; }
+.bt-intro .bt-chevl  { animation: bt-i-chevl  5s ease-in-out .5s both; }
+.bt-intro .bt-chevr  { animation: bt-i-chevr  5s ease-in-out .5s both; }
+.bt-intro .bt-hi     { animation: bt-i-hi     5s ease-in-out .5s both; }
+.bt-intro .bt-slash  { animation: bt-i-slash  5s ease-in-out .5s both; }
+
+@keyframes bt-i-drop {
+  0%    { transform: translateY(-240px) scale(1, 1); opacity: 0; animation-timing-function: cubic-bezier(.55, 0, 1, .6); }
+  3%    { opacity: 1; }
+  11%   { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  13.6% { transform: translateY(0) scale(1.14, .84); animation-timing-function: ease-out; }
+  17.2% { transform: translateY(-22px) scale(.95, 1.06); animation-timing-function: ease-in; }
+  20.4% { transform: translateY(0) scale(1.05, .95); }
+  23.6%, 100% { transform: translateY(0) scale(1, 1); opacity: 1; }
+}
+@keyframes bt-i-tilt {
+  0%, 27% { transform: rotate(0) scale(1); }
+  32%, 54% { transform: rotate(-5deg); }
+  59%, 89% { transform: rotate(0) scale(1); }
+  92.4% { transform: scale(1.07); }
+  97%, 100% { transform: scale(1); }
+}
+@keyframes bt-i-eye {
+  0%, 18% { transform: scale(0); opacity: 1; }
+  22.4% { transform: scale(1.15); }
+  25% { transform: scale(1); }
+  30% { transform: translate(0, 0); }
+  33%, 52% { transform: translate(3px, -2px); }
+  55% { transform: translate(0, 0); }
+  61% { transform: scale(1, 1); }
+  62.4% { transform: scale(1, .08); }
+  64%, 71% { transform: scale(1, 1); opacity: 1; }
+  73.6% { transform: scale(1.1, 0); opacity: 0; }
+  100% { transform: scale(1, 0); opacity: 0; }
+}
+@keyframes bt-i-blush {
+  0%, 22% { opacity: 0; }
+  27%, 78% { opacity: .55; }
+  83%, 100% { opacity: 0; }
+}
+@keyframes bt-i-mouth {
+  0%, 20% { opacity: 0; transform: scale(0); }
+  25%, 30% { opacity: 1; transform: scale(1); }
+  34%, 52% { transform: scale(1.25, 1.4); }
+  57%, 80% { opacity: 1; transform: scale(1); }
+  84%, 100% { opacity: 0; transform: scale(.4); }
+}
+@keyframes bt-i-arm {
+  0%, 26% { opacity: 0; transform: rotate(60deg) scale(.2); }
+  30% { opacity: 1; transform: rotate(0) scale(1); }
+  34% { transform: rotate(-28deg); }
+  38% { transform: rotate(14deg); }
+  42% { transform: rotate(-28deg); }
+  46% { transform: rotate(14deg); }
+  50% { transform: rotate(-10deg); }
+  54% { opacity: 1; transform: rotate(0) scale(1); }
+  59%, 100% { opacity: 0; transform: rotate(60deg) scale(.2); }
+}
+@keyframes bt-i-chevl {
+  0%    { opacity: 0; transform: rotate(90deg); stroke: #1D2448; }
+  71.6% { opacity: 0; transform: rotate(90deg) scale(.6); stroke: #1D2448; }
+  74.4% { opacity: 1; transform: rotate(90deg) scale(1); stroke: #1D2448; }
+  81%   { transform: rotate(90deg); stroke: #1D2448; }
+  89%, 100% { opacity: 1; transform: rotate(0); stroke: #3297A0; }
+}
+@keyframes bt-i-chevr {
+  0%    { opacity: 0; transform: rotate(-90deg); stroke: #1D2448; }
+  71.6% { opacity: 0; transform: rotate(-90deg) scale(.6); stroke: #1D2448; }
+  74.4% { opacity: 1; transform: rotate(-90deg) scale(1); stroke: #1D2448; }
+  81%   { transform: rotate(-90deg); stroke: #1D2448; }
+  89%, 100% { opacity: 1; transform: rotate(0); stroke: #3297A0; }
+}
+@keyframes bt-i-hi {
+  0%, 89% { opacity: 0; }
+  94%, 100% { opacity: .45; }
+}
+@keyframes bt-i-slash {
+  0%, 86% { stroke-dashoffset: 52; }
+  92%, 100% { stroke-dashoffset: 0; }
+}
+
+/* ---------- Contenedor y globo ---------- */
+.bt-root { transition: opacity .3s ease; }
+.bt-espera { opacity: 0; pointer-events: none; }
+
+.bt-globo {
+  font-family: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
+  opacity: 0; transform: translateY(8px) scale(.96); transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.bt-globo-visible { opacity: 1; transform: none; pointer-events: auto; }
+
+/* ---------- Movimiento reducido: logo quieto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .bt-root *, .bt-root { animation: none !important; transition: none !important; }
+  .bt-hola .bt-tilt, .bt-hola .bt-arm { transform: none; }
+}
