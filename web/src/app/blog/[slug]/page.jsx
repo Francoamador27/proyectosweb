@@ -3,17 +3,21 @@ import BlogDetail from "@/components/Blog/BlogDetail";
 import { SWRData } from "@/context/Provider";
 import { absoluteApiUrl, apiGet, KEYS, listOf, SITE_URL } from "@/lib/api";
 import { ogImage, pageMetadata, plainText, SITE_NAME } from "@/lib/seo";
+import { esPostNuevo, postConLocal, SLUGS_POSTS_NUEVOS } from "@/content/postsLocales";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const posts = listOf(await apiGet(KEYS.posts));
-  return posts.filter((p) => p.slug).map((p) => ({ slug: p.slug }));
+  const slugs = new Set([...posts.filter((p) => p.slug).map((p) => p.slug), ...SLUGS_POSTS_NUEVOS]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
+// Nota de la API con el contenido del código aplicado (las nuevas existen solo en código)
 async function getPost(slug) {
-  const json = await apiGet(KEYS.post(slug));
-  return json?.data ? { json, post: json.data } : null;
+  const json = esPostNuevo(slug) ? null : await apiGet(KEYS.post(slug));
+  const post = postConLocal(slug, json?.data ?? null);
+  return post ? { json, post } : null;
 }
 
 export async function generateMetadata({ params }) {
@@ -63,7 +67,7 @@ export default async function BlogPostPage({ params }) {
   };
 
   return (
-    <SWRData fallback={{ [KEYS.post(slug)]: res.json }}>
+    <SWRData fallback={res.json ? { [KEYS.post(slug)]: res.json } : {}}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BlogDetail />
     </SWRData>

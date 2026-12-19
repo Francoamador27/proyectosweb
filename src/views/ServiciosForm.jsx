@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import clienteAxios from "../config/axios";
 import TiptapEditor from "../components/Posts/TiptapEditor";
 
@@ -40,7 +40,9 @@ const ServiciosForm = () => {
     const [description, setDescription] = useState("");
     const [price, setPrice] = useState("");
 
-    const slug = useMemo(() => slugify(title), [title]);
+    // El slug (URL /servicios/<slug>) se completa solo con el título hasta que se edita a mano.
+    const [slugManual, setSlugManual] = useState(null);
+    const slug = slugManual ?? slugify(title);
     const [category, setCategory] = useState("");
     const [categorias, setCategorias] = useState([]);
     const [createData, setCreateData] = useState("");
@@ -271,6 +273,7 @@ const ServiciosForm = () => {
                 setMensaje("Servicio registrado correctamente");
 
                 setTitle("");
+                setSlugManual(null);
                 setVideo("");
                 setYoutubeId("");
                 setDescription("");
@@ -323,14 +326,17 @@ const ServiciosForm = () => {
 
                             <div className="space-y-2">
                                 <label className="block text-sm font-semibold text-slate-700">
-                                    Identificador (automático)
+                                    URL del servicio (slug)
                                 </label>
                                 <input
                                     type="text"
-                                    className="w-full border border-slate-300 p-3 rounded-lg bg-slate-50 text-slate-600"
+                                    className="w-full border border-slate-300 p-3 rounded-lg focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition-all duration-200 bg-white"
                                     value={slug}
-                                    readOnly
+                                    onChange={(e) => setSlugManual(slugify(e.target.value))}
                                 />
+                                <p className="text-xs text-slate-500">
+                                    Se completa sola con el nombre. Podés editarla: queda como /servicios/{slug || "..."}
+                                </p>
                             </div>
                         </div>
 

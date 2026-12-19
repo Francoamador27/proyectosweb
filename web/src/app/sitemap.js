@@ -1,4 +1,6 @@
 import { apiGet, KEYS, listOf, SITE_URL } from "@/lib/api";
+import { listaConServiciosLocales } from "@/content/serviciosLocales";
+import { listaConPostsLocales } from "@/content/postsLocales";
 
 export const dynamic = "force-static";
 
@@ -15,8 +17,9 @@ const STATIC_ROUTES = [
 
 export default async function sitemap() {
   const [servicios, posts, portafolios] = await Promise.all([
-    apiGet(KEYS.servicios).then(listOf),
-    apiGet(KEYS.posts).then(listOf),
+    // Incluye los servicios y notas definidos en código
+    apiGet(KEYS.servicios).then(listOf).then((l) => listaConServiciosLocales(l)),
+    apiGet(KEYS.posts).then(listOf).then(listaConPostsLocales),
     apiGet(KEYS.portafolios).then(listOf),
   ]);
 

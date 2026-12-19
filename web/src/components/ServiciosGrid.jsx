@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Link } from "@/lib/router";
 import WhatsappHref from "../utils/WhatsappUrl";
 import useSWR from "swr";
+import { listaConServiciosLocales } from "../content/serviciosLocales";
 import clienteAxios from "../config/axios";
 import { Search, MessageCircle } from "lucide-react";
 import { ServicioCard } from "./Cards/ServicioCard";
@@ -49,7 +50,8 @@ export default function ServiciosGrid() {
   );
 
   const servicios = useMemo(() => {
-    const base = serviciosApi?.length ? serviciosApi : [];
+    // Se suman los servicios definidos en código (respetando filtro y búsqueda)
+    const base = listaConServiciosLocales(serviciosApi, { category: selectedCategory, q: searchQuery });
     return base.map((s) => ({
       icon: s.icon ?? "⚙️",
       titulo: s.titulo ?? s.title ?? "Servicio especializado",
@@ -59,7 +61,7 @@ export default function ServiciosGrid() {
       image: s.image ?? null,
       price: s.price ?? null,
     }));
-  }, [serviciosApi]);
+  }, [serviciosApi, selectedCategory, searchQuery]);
 
   const whatsapp = WhatsappHref({ message: "Hola! Quiero consultar por sus servicios." });
   const chip = (active) =>

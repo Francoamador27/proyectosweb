@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
 import useCont from "../../hooks/useCont";
 import { Link } from "@/lib/router";
 import WhatsappHref from "../../utils/WhatsappUrl";
+import { SERVICIOS_SEO, servicioHref } from "../../config/serviciosSeo";
 
 const logo = "/img/logo/logo.webp";
 
@@ -14,6 +15,9 @@ const EXPLORAR = [
   { label: "Quiénes somos", to: "/quienes-somos" },
   { label: "Marketing digital", to: "/performance-marketing" },
 ];
+
+// Links a servicios con su palabra clave como texto (SEO interno)
+const SERVICIOS = SERVICIOS_SEO.map((s) => ({ label: s.keyword, to: servicioHref(s.slug) }));
 
 const MAS = [
   { label: "Blog", to: "/blog" },
@@ -82,7 +86,7 @@ export default function Footer() {
       </div>
 
       <div className="bg-sand pt-28">
-        <div className="container-x grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
+        <div className="container-x grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.3fr_1fr_1.3fr]">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
               <img src={logo} alt="" className="h-10 w-auto" width="48" height="40" />
@@ -112,6 +116,7 @@ export default function Footer() {
           </div>
 
           <FooterLinks titulo="Explorar" links={EXPLORAR} />
+          <FooterLinks titulo="Servicios" links={SERVICIOS} />
           <div className="space-y-8">
             <FooterLinks titulo="Más" links={MAS} />
             <FooterLinks titulo="Productos" links={PRODUCTOS} />

@@ -76,7 +76,7 @@ export default async function RootLayout({ children }) {
       : undefined,
     areaServed: { "@type": "Country", name: "Argentina" },
     description:
-      "Webs, posicionamiento en Google y marketing digital para negocios de toda Argentina.",
+      "Agencia de diseño y desarrollo web en Córdoba: páginas web, tiendas online, mantenimiento WordPress, posicionamiento en Google y marketing digital para negocios de toda Argentina.",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

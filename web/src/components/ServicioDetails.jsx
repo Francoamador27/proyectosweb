@@ -6,6 +6,7 @@ import clienteAxios from '../config/axios';
 import { demoteH1 } from '../utils/html';
 import WhatsappHref from '../utils/WhatsappUrl';
 import { buildImageUrl } from '../utils/imageUrl';
+import { esServicioNuevo, servicioConLocal } from '../content/serviciosLocales';
 import useCont from '../hooks/useCont';
 import { ArrowLeft, CheckCircle, Zap, Shield, TrendingUp, Users, Cpu, Clock, MessageCircle } from 'lucide-react';
 
@@ -22,15 +23,15 @@ export default function ServicioDetails() {
   const { slug } = useParams();
   const { company } = useCont();
   const fetcher = (url) => clienteAxios(url).then((res) => res.data);
-  const { data: servicioData, isLoading: swrIsLoading } = useSWR(`/api/servicios/${slug}`, fetcher, {
+  const { data: servicioData, isLoading: swrIsLoading } = useSWR(esServicioNuevo(slug) ? null : `/api/servicios/${slug}`, fetcher, {
     revalidateOnFocus: false,
   });
-  const loading = swrIsLoading && servicioData === undefined;
+  const loading = swrIsLoading && servicioData === undefined && !esServicioNuevo(slug);
 
   // Derivado durante el render (no en useEffect) para que el HTML estático incluya el contenido
   const servicio = useMemo(() => {
-    if (!servicioData) return null;
-    const servicioRaw = servicioData?.data || servicioData;
+    // Contenido SEO definido en código (overrides y servicios nuevos)
+    const servicioRaw = servicioConLocal(slug, servicioData?.data || servicioData || null);
     if (servicioRaw) {
       const rawFeatures = servicioRaw.features;
       let parsedFeatures = [];
@@ -54,7 +55,7 @@ export default function ServicioDetails() {
       });
     }
     return null;
-  }, [servicioData]);
+  }, [servicioData, slug]);
 
   const detalles = useMemo(() => {
     if (!servicio) return [];

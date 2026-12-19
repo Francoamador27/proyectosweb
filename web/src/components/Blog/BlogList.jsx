@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import useSWR from "swr";
+import { listaConPostsLocales } from "../../content/postsLocales";
 import { Search, Calendar, ArrowRight } from "lucide-react";
 import { Link } from "@/lib/router";
 import clienteAxios from "../../config/axios";
@@ -56,7 +57,8 @@ export default function BlogList() {
   const isLoading = swrIsLoading && postsData === undefined;
   const { data: categoriasData } = useSWR("/api/posts-categorias", fetcher);
 
-  const posts = useMemo(() => asList(postsData), [postsData]);
+  // Se suman las notas definidas en código
+  const posts = useMemo(() => listaConPostsLocales(asList(postsData)), [postsData]);
   const categorias = useMemo(() => asList(categoriasData), [categoriasData]);
 
   const filtrados = useMemo(() => {

@@ -7,14 +7,17 @@ import { Calendar, ArrowLeft, Share2, Clock, MessageCircle } from 'lucide-react'
 import { formatFecha } from '../../utils/date';
 import { demoteH1 } from '../../utils/html';
 import WhatsappHref from '../../utils/WhatsappUrl';
+import { esPostNuevo, postConLocal } from '../../content/postsLocales';
 
 export default function BlogDetail() {
   const { slug } = useParams();
 
   const fetcher = (url) => clienteAxios(url).then((res) => res.data);
-  const { data, isLoading: swrIsLoading, error } = useSWR(`/api/posts/${slug}`, fetcher);
-  const isLoading = swrIsLoading && data === undefined;
-  const post = data?.data || data;
+  // Las notas definidas en código no se piden a la API
+  const nueva = esPostNuevo(slug);
+  const { data, isLoading: swrIsLoading, error } = useSWR(nueva ? null : `/api/posts/${slug}`, fetcher);
+  const isLoading = swrIsLoading && data === undefined && !nueva;
+  const post = useMemo(() => postConLocal(slug, data?.data || data || null), [slug, data]);
 
   const formatDate = (dateString) => {
     if (!dateString) return 'Sin fecha';

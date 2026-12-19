@@ -10,6 +10,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/lib/router";
 import clienteAxios from "../config/axios";
 import { ServicioCard } from "./Cards/ServicioCard";
+import { listaConServiciosLocales } from "../content/serviciosLocales";
 
 const KEY = "/api/servicios?sort=position&dir=asc&per_page=1000";
 
@@ -21,7 +22,7 @@ export default function ServiciosFront() {
   const isLoading = swrIsLoading && data === undefined;
 
   const servicios = useMemo(() => {
-    const list = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : [];
+    const list = listaConServiciosLocales(Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : []);
     return list.map((s) => ({
       titulo: s.titulo ?? s.title ?? "Servicio",
       descripcion: s.descripcion ?? s.description ?? "",

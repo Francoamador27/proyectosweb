@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import clienteAxios from "../../config/axios";
 import TiptapEditor from "../Posts/TiptapEditor";
@@ -70,7 +70,9 @@ export default function EditServicios() {
     const [mensaje, setMensaje] = useState(null);
     const [cargando, setCargando] = useState(false);
 
-    const slug = useMemo(() => slugify(title), [title]);
+    // El slug es la URL pública (/servicios/<slug>). Se carga el actual y NO se
+    // recalcula al cambiar el título: cambiarlo rompe la URL indexada en Google.
+    const [slug, setSlug] = useState("");
 
     // =========================
     // CARGAR SERVICIO
@@ -87,6 +89,7 @@ export default function EditServicios() {
                 const srv = data.data;
 
                 setTitle(srv.title);
+                setSlug(srv.slug || slugify(srv.title || ""));
                 setDescription(srv.description || "");
                 setPrice(srv.price !== null && srv.price !== undefined ? String(srv.price) : "");
                 setVideo(srv.video || "");
@@ -259,6 +262,24 @@ export default function EditServicios() {
                                 onChange={(e) => setTitle(e.target.value)}
                                 className="w-full mt-1 border p-3 rounded-lg"
                             />
+                        </div>
+
+                        {/* ===== SLUG (URL) ===== */}
+                        <div>
+                            <label className="font-semibold">URL del servicio (slug)</label>
+                            <div className="mt-1 flex items-center rounded-lg border">
+                                <span className="pl-3 text-sm text-slate-500">/servicios/</span>
+                                <input
+                                    type="text"
+                                    value={slug}
+                                    onChange={(e) => setSlug(slugify(e.target.value))}
+                                    className="w-full p-3 rounded-lg outline-none"
+                                />
+                            </div>
+                            <p className="mt-1 text-xs text-amber-700">
+                                Cambiar el título no cambia la URL. Solo modificá el slug si sabés lo que hacés:
+                                la URL anterior deja de existir y se pierde su posicionamiento en Google.
+                            </p>
                         </div>
 
                         {/* ===== DESCRIPCION ===== */}
