@@ -10,6 +10,11 @@ export function buildImageUrl(imagePath) {
   if (/^https?:\/\//.test(imagePath)) {
     return imagePath;
   }
+
+  // Imágenes del propio sitio (public/img), p. ej. las de servicios definidos en código
+  if (imagePath.startsWith('/img/')) {
+    return imagePath;
+  }
   
   // Construir la URL completa usando la base URL de la API
   const baseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, ''); // Remover trailing slash

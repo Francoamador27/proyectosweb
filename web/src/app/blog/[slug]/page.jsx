@@ -53,7 +53,8 @@ export default async function BlogPostPage({ params }) {
     "@type": "BlogPosting",
     headline: post.titulo,
     description: plainText(post.contenido),
-    image: absoluteApiUrl(post.imagen) || undefined,
+    // Las notas definidas en código usan imágenes del propio sitio (/img/...)
+    image: (post.imagen?.startsWith("/img/") ? `${SITE_URL}${post.imagen}` : absoluteApiUrl(post.imagen)) || undefined,
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,

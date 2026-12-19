@@ -87,18 +87,18 @@ prioridad sobre lo que se cargue en el admin. Para volver a manejarlos desde el 
 entrada en `SERVICIOS_OVERRIDES`.
 
 Las páginas nuevas aparecen en el detalle, en los listados (home, `/servicios`, `/blog`) y en el
-sitemap. Usan la imagen de un servicio parecido y, para redes, la imagen por defecto.
+sitemap. Sus ilustraciones están en `web/public/img/seo/` y las imágenes para redes (con título)
+en `web/public/og/local/` (`ogImage()` en `web/src/lib/seo.js` las busca ahí).
 
 **Arreglo en el admin:** al editar un servicio, el slug se recalculaba con el título y cambiar el
 título cambiaba la URL. Ahora el slug se respeta al editar y se puede escribir a mano al crear
 (`src/components/Servicios/EditServicios.jsx`, `src/views/ServiciosForm.jsx`).
 
+**Decisión:** los sliders de la home quedan como están (mensaje comercial). Sus títulos son `<p>`:
+el único H1 del home es el de la sección de Córdoba (`DisenoWebCordoba.jsx`).
+
 ## Pendiente
 
-- [ ] H1 de la home: sale del primer slide del admin ("Hacé que tu negocio aparezca en Google").
-  Si se quiere apuntar a "diseño web Córdoba", cambiarlo desde el admin a algo como
-  "Diseño web en Córdoba: páginas web que traen clientes". Es una decisión de mensaje comercial.
-- [ ] Imágenes propias para los 3 servicios nuevos (`image` en `SERVICIOS_NUEVOS`).
 - [ ] En Search Console: enviar `sitemap.xml` y pedir la indexación de las 6 URLs nuevas.
 - [ ] Medir la posición de cada palabra clave a las 4 y a las 8 semanas.
 - [ ] Opcional: una nota por mes en el blog apuntando a búsquedas largas y linkeando a su servicio.

@@ -25,8 +25,12 @@ const DEFAULT_IMAGE = {
  * scripts/build-og-images.mjs, o la imagen por defecto si no existe.
  */
 export function ogImage(kind, id, alt) {
-  if (kind && id != null && fs.existsSync(path.join(OG_DIR, kind, `${id}.jpg`))) {
-    return { url: `/og/${kind}/${id}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: alt || SITE_NAME };
+  // og/<tipo>/ lo regenera el script en cada build (contenido de la API);
+  // og/local/<tipo>/ son imágenes fijas del contenido definido en código (src/content).
+  for (const dir of [kind, `local/${kind}`]) {
+    if (kind && id != null && fs.existsSync(path.join(OG_DIR, dir, `${id}.jpg`))) {
+      return { url: `/og/${dir}/${id}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: alt || SITE_NAME };
+    }
   }
   return DEFAULT_IMAGE;
 }

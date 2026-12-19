@@ -112,7 +112,7 @@ export const SERVICIOS_NUEVOS = [
       }
     ],
     "category": 7,
-    "image": "storage/uploads/servicios/6e8a2868-2f2d-45ef-9665-13eb97d6b9a0.webp",
+    "image": "/img/seo/servicios/paginas-web-a-medida.webp",
     "despuesDe": "desarrollo-de-sitios-web-corporativos"
   },
   {
@@ -154,7 +154,7 @@ export const SERVICIOS_NUEVOS = [
       }
     ],
     "category": 7,
-    "image": "storage/uploads/servicios/8521c64d-baad-47e1-a94f-4f1c6d5be5db.webp",
+    "image": "/img/seo/servicios/reparar-wordpress-hackeado.webp",
     "despuesDe": "soporte-y-mantenimiento-de-paginas-web-wordpress"
   },
   {
@@ -196,7 +196,7 @@ export const SERVICIOS_NUEVOS = [
       }
     ],
     "category": 7,
-    "image": "storage/uploads/servicios/8521c64d-baad-47e1-a94f-4f1c6d5be5db.webp",
+    "image": "/img/seo/servicios/desarrollo-de-plugins-wordpress.webp",
     "despuesDe": "reparar-wordpress-hackeado"
   }
 ];

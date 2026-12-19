@@ -1,6 +1,7 @@
 "use client";
 /**
  * Sección SEO del home: "Agencia de diseño y desarrollo web en Córdoba".
+ * Tiene el único <h1> del home (los títulos del slider son <p>).
  * Apunta a las palabras clave del home (diseño web Córdoba, páginas web Córdoba,
  * agencia de diseño/desarrollo web) y enlaza a cada servicio con su palabra clave
  * como texto del link. Ver PLAN-SEO-KEYWORDS.md.
@@ -20,9 +21,9 @@ export default function DisenoWebCordoba() {
       <div className="container-x grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div>
           <span className="eyebrow">Diseño web Córdoba</span>
-          <h2 id="diseno-web-cordoba-titulo" className="heading-lg mt-4">
+          <h1 id="diseno-web-cordoba-titulo" className="heading-lg mt-4">
             Agencia de diseño y desarrollo web en Córdoba
-          </h2>
+          </h1>
           <div className="mt-5 space-y-4 leading-relaxed">
             <p className="lead">
               Somos una agencia de desarrollo web con base en Córdoba. Hacemos diseño y desarrollo web para

@@ -3,7 +3,8 @@
  * Hero del home. Los slides (título, descripción e imagen/video) se
  * administran desde el panel: /admin-dash/sliders (/api/sliders).
  * Estética clara: texto a la izquierda, imagen redondeada a la derecha.
- * Solo el primer slide usa <h1> (un único h1 por página para SEO).
+ * Los títulos de los slides son <p>: el único h1 del home está en
+ * DisenoWebCordoba.jsx (palabras clave SEO). Los sliders no se usan para SEO.
  */
 import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -55,7 +56,7 @@ function SlideMedia({ slide, priority }) {
 }
 
 function Slide({ slide, index, contact, cargarMedia }) {
-  const Title = index === 0 ? "h1" : "p";
+  const Title = "p";
   const whatsapp = WhatsappHref({
     message: `Hola, me interesa saber más sobre "${slide.title}". ¿Me pasan un presupuesto?`,
   });
@@ -66,7 +67,7 @@ function Slide({ slide, index, contact, cargarMedia }) {
         <span className="eyebrow">
           <MapPin size={13} /> En toda Argentina
         </span>
-        <Title className="heading-xl mt-5">{slide.title}</Title>
+        <Title className="heading-xl mt-5 tracking-[-0.015em]">{slide.title}</Title>
         <p className="lead mt-5 max-w-xl">{slide.description}</p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">

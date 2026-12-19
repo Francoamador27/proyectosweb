@@ -19,7 +19,7 @@ export const POSTS_NUEVOS = [
     "autor": {
       "name": "Grupo Bits"
     },
-    "imagen": null,
+    "imagen": "/img/seo/blog/como-saber-si-tu-wordpress-fue-hackeado.webp",
     "youtube_url": null,
     "publicado_en": "2026-12-19T12:00:00.000000Z",
     "created_at": "2026-12-19T12:00:00.000000Z",
@@ -39,7 +39,7 @@ export const POSTS_NUEVOS = [
     "autor": {
       "name": "Grupo Bits"
     },
-    "imagen": null,
+    "imagen": "/img/seo/blog/que-incluye-el-mantenimiento-de-una-pagina-web.webp",
     "youtube_url": null,
     "publicado_en": "2026-12-19T12:00:00.000000Z",
     "created_at": "2026-12-19T12:00:00.000000Z",
@@ -59,7 +59,7 @@ export const POSTS_NUEVOS = [
     "autor": {
       "name": "Grupo Bits"
     },
-    "imagen": null,
+    "imagen": "/img/seo/blog/plugin-a-medida-o-plugin-del-repositorio.webp",
     "youtube_url": null,
     "publicado_en": "2026-12-19T12:00:00.000000Z",
     "created_at": "2026-12-19T12:00:00.000000Z",
