@@ -87,8 +87,8 @@ export default function Bitito() {
   useEffect(() => () => clearTimeout(timerSalida.current), []);
 
   const clases = [
-    // encima del botón flotante de WhatsApp (Footer.jsx), centrado con él
-    "bt-root fixed bottom-[5.25rem] right-0 z-40 flex flex-col items-end gap-1",
+    // pegado al borde derecho, a mitad de la pantalla (lejos del botón de WhatsApp)
+    "bt-root fixed top-1/2 right-0 z-40 flex -translate-y-1/2 flex-col items-end gap-1",
     fase === "espera" && "bt-espera",
     fase === "intro" && "bt-intro",
     hola && "bt-hola",
@@ -105,12 +105,12 @@ export default function Bitito() {
         aria-hidden={!globoVisible}
         className={`bt-globo relative mr-3 max-w-[16rem] rounded-2xl border border-[#E5E7EB] bg-white px-4 py-3 pr-8 shadow-lg ${globoVisible ? "bt-globo-visible" : ""}`}
       >
-        <p className="text-sm font-semibold text-[#1D2448]">¡Hola! Soy Bitito 👋</p>
+        <p className="text-sm font-semibold text-[#1D2448]">¡Hola! 👋</p>
         <p className="mt-1 text-[13px] leading-snug text-[#6B7280]">
-          Si necesitás ayuda con tu página web, te puedo aconsejar.
+          Si estás buscando a los mejores profesionales, llegaste al lugar indicado.
         </p>
-        <Link to="/contacto" className="mt-2 inline-block text-[13px] font-semibold text-[#0E7490] hover:underline">
-          Hablemos →
+        <Link to="/portafolio" className="mt-2 inline-block text-[13px] font-semibold text-[#0E7490] hover:underline">
+          Mirá nuestros trabajos →
         </Link>
         <button
           type="button"
@@ -131,7 +131,7 @@ export default function Bitito() {
         onFocus={entrar}
         onBlur={salir}
         onClick={() => { setCerrado(false); setGlobo((v) => !v); }}
-        aria-label="Bitito, la mascota de Grupo Bits: ¿necesitás ayuda?"
+        aria-label="Bitito, la mascota de Grupo Bits: saludo"
         className="rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490]"
       >
         <BititoSvg />
