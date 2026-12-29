@@ -1,5 +1,5 @@
 "use client";
-import useCont from "../hooks/useCont";
+import { WHATSAPP_GRUPOBITS } from "../lib/settings";
 
 /**
  * Lleva un número argentino al formato internacional que pide WhatsApp
@@ -29,9 +29,7 @@ export function normalizeWhatsapp(raw = "") {
 }
 
 export default function WhatsappHref({ message = "" }) {
-  const { contact } = useCont();
-
-  const phone = normalizeWhatsapp(contact.whatsapp);
+  const phone = normalizeWhatsapp(WHATSAPP_GRUPOBITS); // → 5493541383392
   // encodeURIComponent para que no se rompa el mensaje en la URL
   const url = `https://api.whatsapp.com/send/?phone=${phone}&text=${encodeURIComponent(
     message
