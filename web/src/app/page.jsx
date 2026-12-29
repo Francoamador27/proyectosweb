@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const fallback = await prefetch([KEYS.sliders, KEYS.servicios, KEYS.portafolios, KEYS.serviciosCategorias]);
+  const fallback = await prefetch([KEYS.servicios, KEYS.portafolios, KEYS.serviciosCategorias]);
   return (
     <SWRData fallback={fallback}>
       <Inicio />

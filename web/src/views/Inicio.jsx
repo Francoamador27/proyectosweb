@@ -1,5 +1,5 @@
 "use client";
-import FeatureSection from "../components/FeatureSection";
+import HeroAnimado from "../components/hero/HeroAnimado";
 import NegocioLocalGoogle from "../components/NegocioLocalGoogle";
 import DisenoWebCordoba from "../components/DisenoWebCordoba";
 import ComoTrabajamos from "../components/Items";
@@ -16,7 +16,7 @@ import Contacto from "../components/Contacto";
 export default function Inicio() {
   return (
     <>
-      <FeatureSection />
+      <HeroAnimado />
       <NegocioLocalGoogle />
       <DisenoWebCordoba />
       <ComoTrabajamos />
