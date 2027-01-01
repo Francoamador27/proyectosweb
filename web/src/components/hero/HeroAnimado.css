@@ -8,10 +8,6 @@
  * notebook o 1/22 del celular), así escala con el tamaño del dispositivo.
  */
 
-/* ================= Texto ================= */
-.hz-word { display: inline-block; animation: hz-word .55s cubic-bezier(.22, 1, .36, 1) both; }
-@keyframes hz-word { from { opacity: 0; transform: translateY(.35em); filter: blur(4px); } }
-
 /* ================= Dispositivos ================= */
 .hz-devices { position: relative; }
 .hz-devices-laptop { display: none; }
@@ -85,7 +81,7 @@
 
 /* ================= Chips ================= */
 .hz-chips {
-  display: flex; gap: .5rem; margin-top: 1.5rem; padding: .25rem .1rem .5rem;
+  display: flex; gap: .5rem; margin-top: .6rem; padding: .25rem .1rem .5rem;
   overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .hz-chips::-webkit-scrollbar { display: none; }

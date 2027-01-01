@@ -65,7 +65,8 @@ export default function HeroAnimado() {
     cont.scrollTo({ left: chip.offsetLeft - (cont.clientWidth - chip.offsetWidth) / 2, behavior: "smooth" });
   }, [activo]);
 
-  const whatsapp = WhatsappHref({ message: rubro.mensaje });
+  // Mensaje genérico: el rubro que se está mostrando es solo un ejemplo
+  const whatsapp = WhatsappHref({ message: "Hola! Quiero una página web para mi negocio. ¿Me pasan un presupuesto?" });
 
   return (
     <section
@@ -85,15 +86,12 @@ export default function HeroAnimado() {
           >
             Diseño de páginas web en Córdoba
           </h1>
-          <p className="mt-2 min-h-[2.5em] font-display text-2xl font-bold leading-tight text-ink sm:text-3xl lg:min-h-0 lg:text-[2rem]">
-            para{" "}
-            <span key={activo} className="hz-word" style={{ color: rubro.acento }}>
-              {rubro.para}
-            </span>
+          <p className="mt-2 font-display text-2xl font-bold leading-tight text-brand sm:text-3xl lg:text-[2rem]">
+            para todo tipo de negocio
           </p>
           <p className="lead mt-4 max-w-xl">
-            Hacemos páginas web, tiendas online y sistemas a medida que le traen clientes a tu negocio.
-            Mirá cómo se vería la tuya según tu rubro.
+            Hacemos páginas web, tiendas online y sistemas a medida que le traen clientes a tu negocio,
+            sea cual sea tu rubro.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -140,6 +138,9 @@ export default function HeroAnimado() {
             </div>
           </div>
 
+          <p className="mt-6 text-center text-xs font-bold uppercase tracking-wider text-subtle lg:text-left">
+            Algunos ejemplos de lo que hacemos
+          </p>
           <div
             ref={chips}
             role="group"
